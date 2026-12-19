@@ -4,17 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import PatientHome from './pages/PatientHome';
-
-function DoctorPlaceholder() {
-  const { user, logout } = useAuth();
-  return (
-    <div className="card">
-      <h1>Doctor area</h1>
-      <p>Signed in as {user?.name}</p>
-      <button onClick={logout}>Sign out</button>
-    </div>
-  );
-}
+import DoctorHome from './pages/DoctorHome';
 
 function Home() {
   const { user, loading } = useAuth();
@@ -35,7 +25,7 @@ export default function App() {
             path="/doctor"
             element={
               <ProtectedRoute role="doctor">
-                <DoctorPlaceholder />
+                <DoctorHome />
               </ProtectedRoute>
             }
           />
