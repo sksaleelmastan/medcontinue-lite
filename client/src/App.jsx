@@ -3,12 +3,13 @@ import { AuthProvider, useAuth } from './AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import PatientHome from './pages/PatientHome';
 
-function Placeholder({ role }) {
+function DoctorPlaceholder() {
   const { user, logout } = useAuth();
   return (
     <div className="card">
-      <h1>{role} area</h1>
+      <h1>Doctor area</h1>
       <p>Signed in as {user?.name}</p>
       <button onClick={logout}>Sign out</button>
     </div>
@@ -34,7 +35,7 @@ export default function App() {
             path="/doctor"
             element={
               <ProtectedRoute role="doctor">
-                <Placeholder role="Doctor" />
+                <DoctorPlaceholder />
               </ProtectedRoute>
             }
           />
@@ -42,7 +43,7 @@ export default function App() {
             path="/patient"
             element={
               <ProtectedRoute role="patient">
-                <Placeholder role="Patient" />
+                <PatientHome />
               </ProtectedRoute>
             }
           />
