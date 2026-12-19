@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -29,8 +30,22 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/doctor" element={<Placeholder role="Doctor" />} />
-          <Route path="/patient" element={<Placeholder role="Patient" />} />
+          <Route
+            path="/doctor"
+            element={
+              <ProtectedRoute role="doctor">
+                <Placeholder role="Doctor" />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient"
+            element={
+              <ProtectedRoute role="patient">
+                <Placeholder role="Patient" />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
