@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import api, { errorMessage } from '../api';
 
@@ -42,7 +43,12 @@ export default function DoctorHome() {
     <div className="card">
       <div className="row">
         <h1>Dr {user?.name?.replace(/^Dr\s+/, '')}</h1>
-        <button className="secondary" onClick={logout}>Sign out</button>
+        <span>
+          <Link to="/doctor/new-plan">
+            <button>New plan</button>
+          </Link>{' '}
+          <button className="secondary" onClick={logout}>Sign out</button>
+        </span>
       </div>
 
       {loading && <p className="muted">Loading...</p>}
