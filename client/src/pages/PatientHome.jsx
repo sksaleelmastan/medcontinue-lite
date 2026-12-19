@@ -31,7 +31,11 @@ export default function PatientHome() {
       setVitals(v.data.readings);
       setError('');
     } catch (err) {
-      setError(errorMessage(err));
+      if (err.response?.data?.error?.code === 'NO_ACTIVE_PLAN') {
+        setError('You have no care plan yet. Your doctor will create one for you.');
+      } else {
+        setError(errorMessage(err));
+      }
     } finally {
       setLoading(false);
     }

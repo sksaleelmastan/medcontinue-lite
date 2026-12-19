@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import PatientHome from './pages/PatientHome';
 import DoctorHome from './pages/DoctorHome';
+import NewPlan from './pages/NewPlan';
 
 function Home() {
   const { user, loading } = useAuth();
@@ -26,6 +27,14 @@ export default function App() {
             element={
               <ProtectedRoute role="doctor">
                 <DoctorHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/new-plan"
+            element={
+              <ProtectedRoute role="doctor">
+                <NewPlan />
               </ProtectedRoute>
             }
           />
