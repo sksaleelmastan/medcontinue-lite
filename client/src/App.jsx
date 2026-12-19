@@ -1,0 +1,44 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import PatientHome from './pages/PatientHome';
+import DoctorHome from './pages/DoctorHome';
+
+function Home() {
+  const { user, loading } = useAuth();
+  if (loading) return <p className="center">Loading...</p>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <Navigate to={user.role === 'doctor' ? '/doctor' : '/patient'} replace />;
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/doctor"
+            element={
+              <ProtectedRoute role="doctor">
+                <DoctorHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient"
+            element={
+              <ProtectedRoute role="patient">
+                <PatientHome />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
