@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
-const { User } = require('../../src/models/User');
+require('../../src/models/User');
+require('../../src/models/CarePlan');
+require('../../src/models/DoseLog');
+require('../../src/models/VitalReading');
+require('../../src/models/Alert');
 
 async function connect() {
   const uri = process.env.TEST_MONGODB_URI;
@@ -10,7 +14,7 @@ async function connect() {
     throw new Error('TEST_MONGODB_URI must point to the medcontinue_test database');
   }
   await mongoose.connect(uri);
-  await User.init();
+  await Promise.all(Object.values(mongoose.models).map((m) => m.init()));
 }
 
 async function clear() {
