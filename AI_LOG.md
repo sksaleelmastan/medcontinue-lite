@@ -48,3 +48,19 @@
   5. It said the collection is `vital_readings`. Mongoose names it `vitalreadings`.
   - It also missed that a patient with no active plan gets 404 `NO_ACTIVE_PLAN`, and that an implausible value gets 422 before any rule is checked.
 - **Final outcome:** No code changed. The overall picture was usable, but five details were wrong, and the one about warning versus critical is a real misunderstanding of the rules. Lesson: a plausible-looking trace can hide errors in exactly the business rules, so verify each rule with a test or a direct check.
+
+### Entry 3: Finding untested edge cases in the dose logic (2026-12-20)
+- **Provider / model / mode:** OpenRouter, Auto (free), "asks first"
+- **Asked:** "Look at server/src/services/doses.service.js and server/tests/unit/doses.service.test.js. Which edge cases of slotStatus, canMarkTaken, adherencePercent or hasConsecutiveMisses are not covered by the tests? List them, and write test code for the two most important ones. Do not open .env."
+- **Produced:** a list of uncovered edge cases per function and a 103-line replacement test file. Code0 asked permission to overwrite `doses.service.test.js`; I declined, because I wanted to check its tests before anything was written.
+- **How I verified it myself:**
+  - Checked each claimed gap against `doses.service.js` and the 22 existing tests.
+  - Wrote the tests that were real gaps into a separate file, `doses.edge.test.js` (13 tests), and ran them. Unit suite: 35 passing.
+  - Used 1/8 and 3/8 (exactly 12.5 and 37.5) for the rounding case, and a New York spring-forward date for the DST case.
+- **What Code0 got right:** the gaps in `canMarkTaken` (at and after the due time), `adherencePercent` (all taken, all missed, empty), and `hasConsecutiveMisses` (threshold 1, exactly threshold slots, unsorted input).
+- **What Code0 got wrong or missed:**
+  1. It asked for DST tests on `slotStatus`, which compares absolute instants and cannot be affected by DST. The DST risk is in `slotsForDay`, so I tested it there.
+  2. Its two ".5 rounding" tests used 2/3 and 1/3, which are not .5 cases. A real .5 needs 8 slots.
+  3. It said unsorted input "could break" the function right after noting that the function sorts internally.
+  4. Its first bullet for `slotStatus` was meaningless, and it flagged a "different calendar dates" gap that cannot matter for the same reason as the DST one.
+- **Final outcome:** 13 new tests, all passing; no production code changed. Lesson: Code0 found the real gaps but gave wrong reasons for some of them, so I wrote the tests myself and ran them.
