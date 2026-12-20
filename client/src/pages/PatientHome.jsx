@@ -23,6 +23,7 @@ export default function PatientHome() {
   const [loading, setLoading] = useState(true);
   const [vitalType, setVitalType] = useState('spo2');
   const [vitalValue, setVitalValue] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
 
   const load = useCallback(async () => {
     try {
@@ -70,6 +71,15 @@ export default function PatientHome() {
           : `Saved. This reading is ${res.data.reading.flag}. Your doctor has been alerted.`
       );
       await load();
+    } catch (err) {
+      setMessage(errorMessage(err));
+    }
+  }
+
+  async function createInvite() {
+    try {
+      const res = await api.post('/patient/caregiver-invites');
+      setInviteCode(res.data.invite.inviteCode);
     } catch (err) {
       setMessage(errorMessage(err));
     }
@@ -141,10 +151,15 @@ export default function PatientHome() {
               </li>
             ))}
           </ul>
+
+          <h2>Family access</h2>
+          <p className="muted">Give a family member read-only access to your summary.</p>
+          <button className="secondary" onClick={createInvite}>Create invite code</button>
+          {inviteCode && (
+            <p className="notice">Share this code with your caregiver: <strong>{inviteCode}</strong></p>
+          )}
         </>
       )}
     </div>
   );
 }
-
-

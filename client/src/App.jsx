@@ -6,12 +6,13 @@ import Register from './pages/Register';
 import PatientHome from './pages/PatientHome';
 import DoctorHome from './pages/DoctorHome';
 import NewPlan from './pages/NewPlan';
+import CaregiverHome from './pages/CaregiverHome';
 
 function Home() {
   const { user, loading } = useAuth();
   if (loading) return <p className="center">Loading...</p>;
   if (!user) return <Navigate to="/login" replace />;
-  return <Navigate to={user.role === 'doctor' ? '/doctor' : '/patient'} replace />;
+  return <Navigate to={user.role === 'doctor' ? '/doctor' : user.role === 'caregiver' ? '/caregiver' : '/patient'} replace />;
 }
 
 export default function App() {
@@ -43,6 +44,14 @@ export default function App() {
             element={
               <ProtectedRoute role="patient">
                 <PatientHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/caregiver"
+            element={
+              <ProtectedRoute role="caregiver">
+                <CaregiverHome />
               </ProtectedRoute>
             }
           />

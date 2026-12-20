@@ -4,6 +4,7 @@ require('../../src/models/CarePlan');
 require('../../src/models/DoseLog');
 require('../../src/models/VitalReading');
 require('../../src/models/Alert');
+require('../../src/models/CaregiverLink');
 
 async function connect() {
   const uri = process.env.TEST_MONGODB_URI;

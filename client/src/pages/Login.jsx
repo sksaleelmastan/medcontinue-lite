@@ -17,7 +17,7 @@ export default function Login() {
     setBusy(true);
     try {
       const user = await login(email, password);
-      navigate(user.role === 'doctor' ? '/doctor' : '/patient');
+      navigate(user.role === 'doctor' ? '/doctor' : user.role === 'caregiver' ? '/caregiver' : '/patient');
     } catch (err) {
       setError(errorMessage(err));
     } finally {
