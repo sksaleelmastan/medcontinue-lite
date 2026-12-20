@@ -18,7 +18,7 @@ export default function Register() {
     setBusy(true);
     try {
       const user = await register(form);
-      navigate(user.role === 'doctor' ? '/doctor' : '/patient');
+      navigate(user.role === 'doctor' ? '/doctor' : user.role === 'caregiver' ? '/caregiver' : '/patient');
     } catch (err) {
       const details = err.response?.data?.error?.details;
       setError(details ? details.map((d) => d.message).join('. ') : errorMessage(err));
@@ -48,6 +48,7 @@ export default function Register() {
           <select value={form.role} onChange={set('role')}>
             <option value="patient">Patient</option>
             <option value="doctor">Doctor</option>
+            <option value="caregiver">Caregiver (family member)</option>
           </select>
         </label>
         {error && <p className="error">{error}</p>}
